@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikola Tesla - A Verdade Oculta</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ESTILOS PADRONIZADOS */
+        .page-layout { display: flex; min-height: 100vh; background: #080808; }
+        
+        /* Barra Lateral */
+        .sidebar {
+            width: 280px; background: #050505; border-right: 1px solid #333;
+            padding: 0; position: sticky; top: 0; height: 100vh; 
+            display: flex; flex-direction: column; flex-shrink: 0;
+        }
+        .sidebar-scroll {
+            overflow-y: auto; flex: 1; padding: 30px 0;
+        }
+        .sidebar a {
+            display: block; padding: 15px 20px; color: #888; text-decoration: none;
+            border-bottom: 1px solid #111; transition: 0.3s; font-size: 0.9rem; text-transform: uppercase; font-family: 'Cinzel', serif;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            color: #ffd700; padding-left: 25px; border-left: 3px solid #ffd700; background: rgba(255, 215, 0, 0.05);
+        }
+        .back-btn { color: #ff4444 !important; padding: 20px !important; border-top: 1px solid #333; margin-top: auto; text-align: center; }
+
+        /* Área do Texto */
+        .main-content { flex: 1; padding: 50px; overflow-y: auto; color: #ccc; }
+        
+        /* Banner do Tópico - AZUL ELÉTRICO/PLASMA */
+        .hero-banner {
+            height: 200px; display: flex; justify-content: center; align-items: center;
+            background: #000; border: 1px solid #00ffff; margin-bottom: 40px;
+            background-image: radial-gradient(circle, #001a33 0%, #000 100%);
+        }
+        .hero-banner h2 { font-size: 3rem; color: #00ffff; text-shadow: 0 0 20px #00ffff; text-transform: uppercase; letter-spacing: 5px; text-align: center; }
+
+        /* Formatação do Texto */
+        article h1 { color: #fff; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 30px; font-size: 2rem; }
+        article h2 { color: #00ffff; margin: 50px 0 20px; font-size: 1.6rem; border-left: 4px solid #00ffff; padding-left: 15px; }
+        article h3 { color: #ffd700; margin: 25px 0 10px; font-size: 1.2rem; font-weight: bold; font-family: sans-serif; }
+        article p { margin-bottom: 15px; line-height: 1.8; text-align: justify; font-family: sans-serif; font-size: 1.05rem; }
+
+        /* Caixa de Aviso */
+        .highlight-box {
+            background: #00111a; border: 1px solid #00ffff; padding: 25px; margin: 30px 0;
+            border-left: 4px solid #00ffff; color: #ccffff; font-style: italic;
+        }
+
+        /* Mobile */
+        @media(max-width: 768px) {
+            .page-layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #ffd700; }
+            .main-content { padding: 20px; }
+            .hero-banner h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-scroll">
+                <a href="terra-plana.html">Terra Plana</a>
+
+                <a href="terras-alem-borda.html">Terras Além da Borda</a>
+
+                <a href="almirante-byrd.html">Almirante Byrd</a>
+
+                <a href="antartida.html">Tratado da Antártida</a>
+
+                <a href="maconarias.html">Maçonarias</a>
+
+                <a href="verdade-biblica.html">A Verdade Bíblica</a>
+
+                <a href="comidas-artificiais.html">Comidas Artificiais</a>
+
+                <a href="lavagem-cerebral.html">Lavagem Cerebral</a>
+
+                <a href="sociedade-secretas.html">Sociedades Secretas</a>
+
+                <a href="as-vacinas.html">As Vacinas</a>
+
+                <a href="agenda.html">Agenda 2030</a>
+
+                <a href="mkultra.html">MK Ultra</a>
+
+                <a href="inversaomagnetica.html">Inversão Magnética</a>
+
+                <a href="geoengenharia.html">Geoengenharia</a>
+
+                <a href="gigantes.html">Arqueologia Proibida</a>
+                
+                <a href="nikolatesla.html" class="active">Nikola Tesla</a>
+
+                <a href="dinossauros.html">A Farsa dos Dinossauros</a>
+
+                <a href="satelites.html">A Farsa dos Satélites</a>
+
+                <a href="paperclip.html">Operação Paperclip</a>
+
+                <a href="religioes.html">A Farsa das Religiões</a>
+
+                <a href="bohemiagrove.html">Bohemia Grove</a>
+            </div>
+            <a href="menu.html" class="back-btn">⬅ Voltar ao Menu</a>
+        </aside>
+
+        <main class="main-content">
+            
+            <div class="hero-banner">
+                <h2>O GÊNIO APAGADO</h2>
+            </div>
+
+            <article>
+                <h1>NIKOLA TESLA E O SEGREDO DA ENERGIA LIVRE</h1>
+
+                <div class="highlight-box">
+                    "Se você quer entender os segredos do universo, pense em termos de energia, frequência e vibração." — Nikola Tesla. Ele não descobriu apenas a eletricidade; ele descobriu como o tecido da realidade funciona. E foi por isso que o destruíram.
+                </div>
+
+                <h2>1. Wardenclyffe: O Sonho Destruído</h2>
+                <p>Em 1901, Tesla iniciou a construção da <strong>Torre Wardenclyffe</strong> em Long Island, Nova York. Oficialmente, era para transmissão de rádio. Na realidade, era uma máquina para transmitir eletricidade sem fio através da atmosfera da Terra.</p>
+                <p>Tesla descobriu que a Terra é um condutor gigante e que a ionosfera está carregada de energia ilimitada. Ao sintonizar a torre na frequência de ressonância da Terra, ele poderia fornecer energia elétrica gratuita para qualquer lugar do mundo. Bastaria fincar uma antena no chão para ter luz, calor e força, sem cabos, sem medidores e sem custo.</p>
+                
+                <h3>A Traição de J.P. Morgan</h3>
+                <p>O projeto era financiado pelo banqueiro J.P. Morgan (o dono da General Electric e do monopólio do cobre). Quando Morgan descobriu que a energia seria gratuita, ele perguntou a Tesla: <em>"Onde eu coloco o medidor?"</em>. Tesla respondeu que não haveria medidor. Morgan cortou o financiamento imediatamente, demoliu a torre e iniciou uma campanha de difamação nos jornais para chamar Tesla de louco. A elite escolheu o lucro em vez do progresso.</p>
+
+                <h2>2. A Física do Éter vs. Einstein</h2>
+                <p>A ciência moderna nos diz que o espaço é um "vácuo" vazio. Tesla afirmava o contrário: o espaço é preenchido pelo <strong>Éter</strong>, uma substância luminífera que conecta tudo. Ele chamava a Relatividade de Einstein de "um mendigo vestido com púrpura que o povo ignorante toma por rei".</p>
+                <p>Por que a física proibiu o Éter? Porque se o Éter existe, a energia pode ser extraída dele em qualquer ponto do universo (Energia de Ponto Zero). Ao impor a física relativista, a elite garantiu que a humanidade acreditasse que a energia é finita (carvão, petróleo) e precisa ser comprada.</p>
+
+                <h2>3. O Roubo do FBI</h2>
+                <p>Quando Tesla morreu sozinho e pobre no quarto 3327 do Hotel New Yorker, em 1943, o FBI invadiu o local antes mesmo da família chegar. Eles confiscaram 80 caixotes de documentos técnicos.</p>
+                <p>Esses documentos continham os planos para o "Raio da Morte" (uma arma de feixe de partículas para defesa pacífica), discos voadores antigravitacionais e a tecnologia de energia livre. Esses papéis nunca foram devolvidos ao público. A tecnologia que usamos hoje (celulares, wi-fi) é apenas uma fração controlada do que Tesla descobriu há 100 anos.</p>
+
+                <h2>4. O Segredo dos Números 3, 6 e 9</h2>
+                <p>Tesla dizia: <em>"Se você soubesse a magnificência dos números 3, 6 e 9, então você teria a chave para o universo"</em>. Esses números representam padrões geométricos divinos que governam a criação. A elite usa esse conhecimento (Numerologia e Geometria Sagrada) para rituais e arquitetura, enquanto ensina matemática básica e sem alma nas escolas para manter a população adormecida.</p>
+
+                <h2>5. Vibração e Cura</h2>
+                <p>Tesla também criou o <strong>Oscilador de Múltiplas Ondas</strong>. Ele descobriu que as células humanas reagem a frequências elétricas. Doenças, incluindo o câncer, são apenas células vibrando na frequência errada. Ele curava pessoas expondo-as a campos eletromagnéticos harmoniosos. Essa tecnologia foi suprimida pela Indústria Farmacêutica (criada pelos Rockefeller) porque paciente curado não dá lucro.</p>
+
+                <h2>6. Conclusão: A Escravidão da Tomada</h2>
+                <p>Você paga conta de luz todo mês não porque é necessário, mas porque é um sistema de controle. Vivemos em um planeta elétrico, cercados de energia infinita, mas somos obrigados a queimar matéria morta (petróleo) e pagar por isso. Tesla queria libertar a humanidade do trabalho pesado para que pudéssemos focar no crescimento espiritual. A missão dele falhou naquela época, mas o conhecimento não pode ser morto. Ele apenas espera para ser redescoberto.</p>
+
+            </article>
+        </main>
+    </div>
+
+</body>
+</html>

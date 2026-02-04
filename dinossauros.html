@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Farsa dos Dinossauros - A Verdade Oculta</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ESTILOS PADRONIZADOS */
+        .page-layout { display: flex; min-height: 100vh; background: #080808; }
+        
+        /* Barra Lateral */
+        .sidebar {
+            width: 280px; background: #050505; border-right: 1px solid #333;
+            padding: 0; position: sticky; top: 0; height: 100vh; 
+            display: flex; flex-direction: column; flex-shrink: 0;
+        }
+        .sidebar-scroll {
+            overflow-y: auto; flex: 1; padding: 30px 0;
+        }
+        .sidebar a {
+            display: block; padding: 15px 20px; color: #888; text-decoration: none;
+            border-bottom: 1px solid #111; transition: 0.3s; font-size: 0.9rem; text-transform: uppercase; font-family: 'Cinzel', serif;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            color: #ffd700; padding-left: 25px; border-left: 3px solid #ffd700; background: rgba(255, 215, 0, 0.05);
+        }
+        .back-btn { color: #ff4444 !important; padding: 20px !important; border-top: 1px solid #333; margin-top: auto; text-align: center; }
+
+        /* Área do Texto */
+        .main-content { flex: 1; padding: 50px; overflow-y: auto; color: #ccc; }
+        
+        /* Banner do Tópico - VERDE FÓSSIL */
+        .hero-banner {
+            height: 200px; display: flex; justify-content: center; align-items: center;
+            background: #000; border: 1px solid #33cc33; margin-bottom: 40px;
+            background-image: radial-gradient(circle, #0f260f 0%, #000 100%);
+        }
+        .hero-banner h2 { font-size: 3rem; color: #33cc33; text-shadow: 0 0 20px #33cc33; text-transform: uppercase; letter-spacing: 5px; text-align: center; }
+
+        /* Formatação do Texto */
+        article h1 { color: #fff; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 30px; font-size: 2rem; }
+        article h2 { color: #33cc33; margin: 50px 0 20px; font-size: 1.6rem; border-left: 4px solid #33cc33; padding-left: 15px; }
+        article h3 { color: #ffd700; margin: 25px 0 10px; font-size: 1.2rem; font-weight: bold; font-family: sans-serif; }
+        article p { margin-bottom: 15px; line-height: 1.8; text-align: justify; font-family: sans-serif; font-size: 1.05rem; }
+
+        /* Caixa de Aviso */
+        .highlight-box {
+            background: #0a1a0a; border: 1px solid #33cc33; padding: 25px; margin: 30px 0;
+            border-left: 4px solid #33cc33; color: #ccffcc; font-style: italic;
+        }
+
+        /* Mobile */
+        @media(max-width: 768px) {
+            .page-layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #ffd700; }
+            .main-content { padding: 20px; }
+            .hero-banner h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-scroll">
+                <a href="terra-plana.html">Terra Plana</a>
+
+                <a href="terras-alem-borda.html">Terras Além da Borda</a>
+
+                <a href="almirante-byrd.html">Almirante Byrd</a>
+
+                <a href="antartida.html">Tratado da Antártida</a>
+
+                <a href="maconarias.html">Maçonarias</a>
+
+                <a href="verdade-biblica.html">A Verdade Bíblica</a>
+
+                <a href="comidas-artificiais.html">Comidas Artificiais</a>
+
+                <a href="lavagem-cerebral.html">Lavagem Cerebral</a>
+
+                <a href="sociedade-secretas.html">Sociedades Secretas</a>
+
+                <a href="as-vacinas.html">As Vacinas</a>
+
+                <a href="agenda.html">Agenda 2030</a>
+
+                <a href="mkultra.html">MK Ultra</a>
+
+                <a href="inversaomagnetica.html">Inversão Magnética</a>
+
+                <a href="geoengenharia.html">Geoengenharia</a>
+
+                <a href="gigantes.html">Arqueologia Proibida</a>
+
+                <a href="nikolatesla.html">Nikola Tesla</a>
+                
+                <a href="dinossauros.html" class="active">A Farsa dos Dinossauros</a>
+
+                <a href="satelites.html">A Farsa dos Satélites</a>
+
+                <a href="paperclip.html">Operação Paperclip</a>
+
+                <a href="religioes.html">A Farsa das Religiões</a>
+
+                <a href="bohemiagrove.html">Bohemia Grove</a>
+            </div>
+            <a href="menu.html" class="back-btn">⬅ Voltar ao Menu</a>
+        </aside>
+
+        <main class="main-content">
+            
+            <div class="hero-banner">
+                <h2>A INVENÇÃO JURÁSSICA</h2>
+            </div>
+
+            <article>
+                <h1>DINOSSAUROS: A FABRICAÇÃO DO TEMPO PROFUNDO</h1>
+
+                <div class="highlight-box">
+                    "Se os dinossauros existiram, a Bíblia é uma metáfora e a Evolução é real. Se eles são uma mentira, o Darwinismo colapsa. É por isso que eles protegem esses ossos de gesso melhor do que ouro."
+                </div>
+
+                <h2>1. Uma Invenção do Século XIX</h2>
+                <p>Antes de 1842, a palavra "Dinossauro" não existia. Nenhuma civilização antiga (Egípcios, Chineses, Gregos, Romanos) jamais encontrou um esqueleto de T-Rex. Como é possível que fazendeiros araram a terra por 6.000 anos e nunca acharam nada, mas de repente, logo após Darwin publicar suas teorias, começamos a achar "monstros gigantes" em todos os lugares?</p>
+                <p>A "Dinosaurologia" nasceu de uma necessidade política: validar a Teoria da Evolução. Eles precisavam provar que a Terra tinha milhões de anos e que existiram "elos perdidos" antes do homem. Sir Richard Owen, um maçom de alto grau, cunhou o termo e, magicamente, os ossos começaram a aparecer.</p>
+
+                <h2>2. A Guerra dos Ossos: Criando Monstros por Dinheiro</h2>
+                <p>No final do século 19, dois homens, Othniel Marsh e Edward Cope, competiram para ver quem achava mais dinossauros nos EUA. Foi a "Guerra dos Ossos". Eles eram pagos por espécie descoberta.</p>
+                <p>O resultado? Fraude total. Eles pegavam o crânio de um animal, a perna de outro e a cauda de um terceiro, montavam com gesso e davam um nome novo (Brontossauro, Triceratops). Anos depois, cientistas admitiram que muitas dessas espécies "nunca existiram", mas a imagem já estava nos livros escolares e a lavagem cerebral já estava feita.</p>
+
+                <h2>3. Museus de Gesso</h2>
+                <p>Vá a qualquer museu (Londres, Nova York, Paris) e leia as letras miúdas. A grande maioria dos esqueletos expostos são <strong>"Réplicas de Resina"</strong> ou gesso. Eles dizem que os originais estão "guardados no cofre para proteção".</p>
+                <p>A verdade é que os originais muitas vezes são apenas fragmentos: um dente, um pedaço de mandíbula, um fêmur. O resto do animal (90%) é "reconstruído" pela imaginação do artista. Eles inventam a postura, a pele e o tamanho baseados na fé evolucionista, não na evidência.</p>
+
+                <h2>4. A Agenda Oculta: Esconder os Gigantes</h2>
+                <p>Por que inventar Dinossauros? Para esconder os Nephilim. Quando arqueólogos encontravam ossos gigantes no passado, eles sabiam que eram humanos gigantes (confirmando a Bíblia). A elite precisava de uma explicação alternativa. "Ah, esse fêmur gigante não é de um homem de 4 metros, é de um... Alossauro!".</p>
+                <p>Ao substituir Gigantes por Dinossauros, eles matam dois coelhos: negam a história bíblica e implantam a ideia de que somos um acidente biológico que evoluiu de lagartos ao longo de milhões de anos.</p>
+
+                <h2>5. Dragões vs. Dinossauros</h2>
+                <p>A história está cheia de relatos de "Dragões". São Jorge, culturas asiáticas, cerâmicas peruanas. Dragões eram apenas répteis grandes contemporâneos aos humanos. Eles não viveram há 65 milhões de anos; viveram há 2.000 anos.</p>
+                <p>O Carbono-14 (que só funciona para até 50.000 anos) foi encontrado em ossos de dinossauros "fossilizados". O tecido mole (sangue e colágeno) foi encontrado dentro de ossos de T-Rex em 2005 (descoberta de Mary Schweitzer). É impossível sangue durar 65 milhões de anos. Isso prova que esses animais morreram recentemente (provavelmente no Dilúvio), mas a ciência censura esses dados.</p>
+
+                <h2>6. Conclusão: O Grande Teatro</h2>
+                <p>Os dinossauros são os ídolos da religião do Ateísmo. Eles servem para fazer você se sentir pequeno, insignificante e velho. É a doutrinação perfeita para crianças: "Olha que monstro legal, ele viveu num mundo sem Deus". Não caia na armadilha do Parque dos Dinossauros. A verdadeira história da Terra é muito mais curta e humana do que eles dizem.</p>
+
+            </article>
+        </main>
+    </div>
+
+</body>
+</html>

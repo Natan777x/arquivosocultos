@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Missão - O Despertar</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET E BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* FUNDO ANIMADO (POEIRA CÓSMICA) */
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a1a00 0%, #000000 100%);
+            z-index: -1;
+        }
+        .stars::after {
+            content: "";
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(2px 2px at 50px 160px, #fff, transparent),
+                radial-gradient(2px 2px at 90px 40px, #fff, transparent),
+                radial-gradient(2px 2px at 130px 80px, #fff, transparent);
+            background-size: 200px 200px;
+            opacity: 0.3;
+            animation: starMove 100s linear infinite;
+        }
+
+        @keyframes starMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1000px); }
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .about-container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+            border-top: 3px solid #ffd700;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            text-align: center;
+            margin: 40px 0;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* TÍTULO E TEXTO */
+        .about-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 600;
+            border-bottom: 1px solid #ffd700;
+        }
+
+        /* SEÇÃO DE CANAIS (GRID) */
+        .channels-section {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .section-label {
+            font-family: 'Cinzel', serif;
+            color: #888;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-label::after {
+            content: ""; display: block; width: 50px; height: 2px; 
+            background: #ffd700; margin: 5px auto 0;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            text-align: left;
+        }
+
+        /* CARD DO CANAL */
+        .channel-card {
+            background: linear-gradient(145deg, #111, #161616);
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .channel-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .icon-play {
+            width: 40px; height: 40px;
+            background: #222;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .channel-info h3 {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .channel-info span {
+            color: #666;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* BOTÕES FINAIS */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn {
+            background: #25d366;
+            color: #000;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.2);
+        }
+        .contact-btn:hover { background: #1ebc57; transform: scale(1.05); }
+
+        .menu-back-btn {
+            background: transparent;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+        }
+        .menu-back-btn:hover {
+            background: #ffd700; color: #000;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ANIMAÇÃO */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MOBILE */
+        @media(max-width: 600px) {
+            .about-container { width: 100%; border: none; background: transparent; box-shadow: none; padding: 20px; }
+            .action-buttons { flex-direction: column; }
+            .btn { width: 100%; text-align: center; }
+            .about-title { font-size: 2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="about-container">
+        
+        <h1 class="about-title">A Missão</h1>
+
+        <p class="about-text">
+            Este site não é apenas informação. É um chamado. <br>
+            Criei este arquivo para <span class="highlight">alertar as pessoas</span>, quebrar as correntes da ilusão e apontar o único caminho real de salvação: <span class="highlight">Deus</span>.
+        </p>
+
+        <p class="about-text">
+            O tempo é curto. O quanto antes buscarmos a Verdade, melhor.
+        </p>
+
+        <div class="channels-section">
+            <div class="section-label">Fontes Recomendadas</div>
+            
+            <div class="channels-grid">
+                <a href="https://www.youtube.com/channel/UC3mPqVcIe7WR40Xo7VGgLcw" target="_blank" class="channel-card">
+                    <div class="icon-play">▶</div>
+                    <div class="channel-info">
+                        <h3>Professor Terra Plana</h3>
+                        <span>Cosmologia Real</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/@relogiodocriador" target="_blank" class="channel-card">
+                    <div class="icon-play">▶</div>
+                    <div class="channel-info">
+                        <h3>Relógio do Criador</h3>
+                        <span>O Tempo Final</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/@canalyeshua.oficial" target="_blank" class="channel-card">
+                    <div class="icon-play">▶</div>
+                    <div class="channel-info">
+                        <h3>Canal Yeshua</h3>
+                        <span>Espiritualidade</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/@AChaveMestra33" target="_blank" class="channel-card">
+                    <div class="icon-play">▶</div>
+                    <div class="channel-info">
+                        <h3>A Chave Mestra</h3>
+                        <span>A Verdade Oculta</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="https://wa.me/5521959025557" target="_blank" class="btn contact-btn">
+                Contato Comigo
+            </a>
+
+            <a href="menu.html" class="btn menu-back-btn">
+                Voltar ao Menu
+            </a>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 0.8rem; color: #555;">
+            "E conhecereis a verdade, e a verdade vos libertará." — João 8:32
+        </p>
+
+    </div>
+
+</body>
+</html>

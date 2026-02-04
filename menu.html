@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Principal - The Truth</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET E BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body.menu-body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 100%),
+                linear-gradient(rgba(255, 215, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .menu-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+        }
+
+        /* TÍTULO ÉPICO */
+        .menu-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: #ffd700;
+            margin-bottom: 60px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            border-bottom: 1px solid #333;
+            padding-bottom: 30px;
+            position: relative;
+        }
+
+        .menu-title::after {
+            content: "ACESSAR DADOS PROIBIDOS";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            background: #050505;
+            padding: 0 15px;
+            color: #555;
+            letter-spacing: 3px;
+        }
+
+        /* GRID ORGANIZADO */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARTÕES DE ARQUIVO */
+        .menu-card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #333;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px; /* Cantos levemente arredondados */
+        }
+
+        /* Efeito de brilho no hover */
+        .menu-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .menu-card:hover::before {
+            left: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.2);
+            background: #0f0f0f;
+        }
+
+        .card-text {
+            font-family: 'Cinzel', serif;
+            color: #ccc;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .menu-card:hover .card-text {
+            color: #ffd700;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+        }
+
+        .card-icon {
+            color: #333;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .menu-card:hover .card-icon {
+            color: #ffd700;
+            transform: translateX(5px);
+        }
+
+        /* BOTÃO SOBRE (RODAPÉ) */
+        .dots-btn {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 15px 50px;
+            border: 1px solid #555;
+            color: #888;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: 0.5s;
+            font-size: 0.9rem;
+            background: transparent;
+        }
+
+        .dots-btn:hover {
+            border-color: #fff;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            letter-spacing: 6px; /* Efeito de expansão */
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .menu-title { font-size: 2.2rem; letter-spacing: 5px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-body { padding: 20px; }
+        }
+
+    </style>
+</head>
+<body class="menu-body">
+
+    <div class="menu-wrapper">
+        <h1 class="menu-title">O ARQUIVO REAL</h1>
+        
+        <div class="menu-grid">
+            
+            <a href="terra-plana.html" class="menu-card">
+                <span class="card-text">01. A Terra Plana</span>
+                <span class="card-icon">➜</span>
+            </a>
+            
+            <a href="terras-alem-borda.html" class="menu-card">
+                <span class="card-text">02. Além da Borda</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="almirante-byrd.html" class="menu-card">
+                <span class="card-text">03. Almirante Byrd</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="maconarias.html" class="menu-card">
+                <span class="card-text">04. Maçonarias</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="sociedade-secretas.html" class="menu-card">
+                <span class="card-text">05. Sociedades Secretas</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="verdade-biblica.html" class="menu-card">
+                <span class="card-text">06. Verdade Bíblica</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="comidas-artificiais.html" class="menu-card">
+                <span class="card-text">07. Comidas Artificiais</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="lavagem-cerebral.html" class="menu-card">
+                <span class="card-text">08. Lavagem Cerebral</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="as-vacinas.html" class="menu-card">
+                <span class="card-text">09. As Vacinas</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="agenda.html" class="menu-card">
+                <span class="card-text">10. Agenda 2030</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="mkultra.html" class="menu-card">
+                <span class="card-text">11. MK Ultra</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="inversaomagnetica.html" class="menu-card">
+                <span class="card-text">12. Inversão Magnética</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="geoengenharia.html" class="menu-card">
+                <span class="card-text">13. Geoengenharia</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="gigantes.html" class="menu-card">
+                <span class="card-text">14. Arqueologia Proibida</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="nikolatesla.html" class="menu-card">
+                <span class="card-text">15. Nikola Tesla</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="antartida.html" class="menu-card">
+                <span class="card-text">16. Tratado da Antártida</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="dinossauros.html" class="menu-card">
+                <span class="card-text">17. A Farsa dos Dinossauros</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="satelites.html" class="menu-card">
+                <span class="card-text">18. Satélites não Existem</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="paperclip.html" class="menu-card">
+                <span class="card-text">19. Operação Paperclip</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="religioes.html" class="menu-card">
+                <span class="card-text">20. A Farsa das Religiões</span>
+                <span class="card-icon">➜</span>
+            </a>
+
+            <a href="bohemiagrove.html" class="menu-card">
+                <span class="card-text">21. Bohemian Grove</span>
+                <span class="card-icon">➜</span>
+            </a>
+        </div>
+
+        <div style="text-align: center; width: 100%; margin-top: 80px;">
+            <a href="sobre.html" class="dots-btn">SOBRE O PROJETO</a>
+        </div>
+        
+    </div>
+
+</body>
+</html>

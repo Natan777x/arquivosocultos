@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Verdade Oculta</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* MANTENDO SUA ESTÉTICA ORIGINAL COMPLETA */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+            z-index: -1;
+        }
+
+        /* IFRAME INVISÍVEL PARA CARREGAR O SITE SEM CORTAR A MÚSICA */
+        #main-viewport {
+            display: none;
+            width: 100%;
+            height: 100%;
+            border: none;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 500;
+        }
+
+        #intro-screen {
+            width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            position: absolute; top: 0; left: 0; z-index: 10;
+        }
+
+        #start-journey-btn {
+            background: transparent;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            padding: 20px 50px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.5s;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        #start-journey-btn:hover {
+            background: #ffd700;
+            color: #000;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            letter-spacing: 6px;
+        }
+
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000;
+            z-index: 20;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loading-container { width: 300px; text-align: center; }
+
+        .loading-text {
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #111;
+            border: 1px solid #333;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00ff00;
+            width: 0%;
+            box-shadow: 0 0 10px #00ff00;
+            transition: width 0.1s linear;
+        }
+
+        #impact-text-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 15;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeInScreen 2s ease-out;
+        }
+
+        .content-container {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+            border-top: 3px solid #ffd700;
+            border-bottom: 3px solid #ffd700;
+            padding: 60px 40px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 80px rgba(0,0,0, 1);
+            position: relative;
+        }
+
+        .content-container::before, .content-container::after {
+            content: ""; position: absolute; width: 20px; height: 20px;
+            border: 1px solid #ffd700;
+        }
+        .content-container::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .content-container::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        .content-container h1 {
+            color: #ffd700;
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .content-container p {
+            color: #ddd;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .quote-box {
+            font-style: italic;
+            color: #fff;
+            border-left: 3px solid #ffd700;
+            padding-left: 20px;
+            margin: 0 auto 30px auto;
+            text-align: left;
+            background: linear-gradient(90deg, rgba(255,215,0,0.05), transparent);
+            padding: 15px 20px;
+        }
+
+        .enter-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 50px;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            letter-spacing: 3px;
+            transition: 0.4s;
+            background: transparent;
+            cursor: pointer;
+            animation: pulseGold 2s infinite;
+        }
+
+        .enter-btn:hover {
+            background: #ffd700;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            animation: none;
+        }
+
+        @keyframes pulseGold {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        @keyframes fadeInScreen {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media(max-width: 768px) {
+            .content-container { padding: 30px 20px; }
+            .content-container h1 { font-size: 1.8rem; }
+            #start-journey-btn { padding: 15px 30px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body class="intro-body">
+
+    <audio id="truth-audio" src="truth.mp3?v=2" loop></audio>
+
+    <iframe id="main-viewport" src=""></iframe>
+
+    <section id="intro-screen">
+        <button id="start-journey-btn" onclick="startExperience()">Iniciar Jornada</button>
+    </section>
+
+    <section id="loading-overlay">
+        <div class="loading-container">
+            <div class="loading-text" id="loading-text">ACESSANDO SERVIDORES OCULTOS...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact-text-screen">
+        <div class="content-container">
+            <h1>Você não chegou aqui por acaso.</h1>
+            <div class="quote-box">
+                "A maioria das pessoas passa a vida olhando para um horizonte que não compreende, 
+                acreditando em globos que nunca viu e servindo a mestres cujos nomes nem sequer 
+                ousam pronunciar."
+            </div>
+            <p>O que você está prestes a acessar não é uma teoria. É o fim da sua dissonância cognitiva.</p>
+            <p>O mundo não é o que os livros didáticos dizem, e a liberdade não é o que os governos pregam.</p>
+            <button class="enter-btn" onclick="enterPlanoReal()">ENTRAR NO PLANO REAL</button>
+        </div>
+    </section>
+
+    <script>
+        var audio = document.getElementById('truth-audio');
+        var progress = document.getElementById('progress-fill');
+
+        function startExperience() {
+            audio.play(); 
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('loading-overlay').style.display = 'flex';
+            
+            var width = 0;
+            var interval = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    document.getElementById('loading-overlay').style.display = 'none';
+                    document.getElementById('impact-text-screen').style.display = 'flex';
+                } else {
+                    width++;
+                    progress.style.width = width + '%';
+                }
+            }, 50);
+        }
+
+        function enterPlanoReal() {
+            document.getElementById('impact-text-screen').style.display = 'none';
+            var iframe = document.getElementById('main-viewport');
+            // ADICIONADO ?v=2 PARA FORÇAR O DOWNLOAD DO MENU NOVO
+            iframe.src = "menu.html?v=2";
+            iframe.style.display = "block";
+        }
+    </script>
+</body>
+</html>
